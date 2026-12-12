@@ -40,7 +40,8 @@ dashboard shows changes made with the fan's buttons, its remote, or Mi Home with
   blocking network call inside a callback stalls the plugin system (see repo README,
   "Troubleshooting"). So python-miio must run in a separate, ordinary Python process.
 - python-miio API used (current release 0.5.12, `from miio import FanP5`; enums
-  `OperationMode` and `MoveDirection` from `miio.integrations.dmaker.fan.fan`). The P5
+  `OperationMode` and `MoveDirection` live in `miio.fan_common` in 0.5.12 and in
+  `miio.integrations.dmaker.fan.fan` on master; load them from `FanP5`'s own module). The P5
   uses the classic miIO protocol (not MIoT).
   - `FanP5(ip, token)`; `status()` → `FanStatusP5` with `is_on`, `mode`
     (`OperationMode.Normal` = "normal" / `OperationMode.Nature` = "nature"),
