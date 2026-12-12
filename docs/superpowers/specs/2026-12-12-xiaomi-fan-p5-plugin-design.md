@@ -6,9 +6,10 @@ Date: 2026-12-12
 
 The owner has a Xiaomi Wi-Fi fan, model `dmaker.fan.p5` (shows on the network as
 `dmaker-fan-p5_mi…`, local IP `192.168.0.15`), and wants to control it fully from Domoticz:
-power, and every setting python-miio exposes for this model. It goes in this repo next to
-`PhilipsBulb/`, which serves as the style reference (IP + token parameters, python-miio,
-one Domoticz device per control).
+power, and every setting python-miio exposes for this model. It goes in this repo, which
+the owner uses only for this fan. It follows the conventions of the repo's former
+`PhilipsBulb/` plugin (IP + token parameters, python-miio, one Domoticz device per control);
+that plugin was removed because the owner has no bulb.
 
 Success: every control below works from the Domoticz dashboard, scenes and timers, and the
 dashboard shows changes made with the fan's buttons, its remote, or Mi Home within about a minute.
@@ -24,7 +25,7 @@ dashboard shows changes made with the fan's buttons, its remote, or Mi Home with
 
 - Other fan models (1C, P9, P10, …). The code should not prevent adding them later, but no
   model switch or abstraction is built now.
-- Changing `PhilipsBulb/`.
+- Any other Xiaomi device (the `PhilipsBulb/` plugin was removed from the repo).
 - Sensor devices (the P5 has none).
 
 ## Anti-goals
@@ -53,7 +54,7 @@ dashboard shows changes made with the fan's buttons, its remote, or Mi Home with
 
 ## Approaches considered
 
-1. **Call python-miio directly from the plugin** (as `PhilipsBulb` does). Least code, but
+1. **Call python-miio directly from the plugin** (as the removed `PhilipsBulb` plugin did). Least code, but
    likely fails to import on current installs and freezes Domoticz on an unreachable fan.
 2. **Separate helper script run as a subprocess — chosen.** A small CLI script runs
    python-miio in its own Python process; the plugin launches it without waiting and reads
